@@ -37,6 +37,9 @@ figcaption{font-size:14px;line-height:1.6;color:#5d5140;text-align:center;margin
 .contact{text-align:center}
 .line a{display:inline-block}
 .line img{display:block;height:48px;width:auto;border:0}
+.bgm{text-align:center;padding:10px 16px 0}
+.bgm button{font:inherit;font-weight:bold;font-size:16px;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:8px 22px;cursor:pointer}
+.bgm button[aria-pressed="true"]{background:var(--navy);color:#fff}
 footer{text-align:center;font-size:14px;padding:0 16px 30px}
 </style>
 </head>
@@ -48,6 +51,11 @@ footer{text-align:center;font-size:14px;padding:0 16px 30px}
   <h1>縁側で社会参加</h1>
   <p class="byline">高知から　講師　<span class="name"><ruby>緑<rp>（</rp><rt>みどり</rt><rp>）</rp></ruby>　<ruby>清<rp>（</rp><rt>きよし</rt><rp>）</rp></ruby></span></p>
 </header>
+<div class="bgm"><button id="bgm-btn" type="button" aria-pressed="false">♪ よさこい節を聞く</button><audio id="bgm" src="yosakoi.m4a" loop preload="none"></audio></div>
+<script>
+(function(){var b=document.getElementById("bgm-btn"),a=document.getElementById("bgm");if(!b||!a)return;a.volume=0.35;
+b.addEventListener("click",function(){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){});b.textContent="■ とめる";b.setAttribute("aria-pressed","true");}else{a.pause();b.textContent="♪ よさこい節を聞く";b.setAttribute("aria-pressed","false");}});})();
+</script>
 
 <nav aria-label="ページ内の案内">
   <a href="#course">講座と活動</a>
