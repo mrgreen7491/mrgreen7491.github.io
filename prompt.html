@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ゲームを作るお願い文｜縁側で社会参加</title>
+<title>ゲームを作る呪文｜縁側で社会参加</title>
 <style>
 body{margin:0;background:#fff7e6;color:#3a2a14;font-family:"BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;line-height:1.7}
 header{background:#ff6b57;color:#fff;padding:18px 16px;border-bottom:6px solid #ffcf33}
@@ -14,18 +14,26 @@ button,a.btn{display:block;width:100%;box-sizing:border-box;border:4px solid #1f
 #copy.done{background:#1f7fc4}
 a.btn{background:#1f7fc4}
 textarea{width:100%;box-sizing:border-box;height:300px;font-size:18px;line-height:1.7;border:3px dashed #1f3a68;border-radius:14px;padding:12px;font-family:inherit;background:#fff;color:#1f3a68}
-#msg{min-height:30px;font-size:20px;font-weight:700;color:#c0392b;text-align:center;margin:8px 0}
+#msg{min-height:0;font-size:20px;font-weight:700;color:#c0392b;text-align:center;margin:6px 0 0}
+#msg:empty{margin:0}
+.sep{margin:26px 0 14px;text-align:center;color:#ff6b57;font-size:22px;letter-spacing:6px;border-top:4px dotted #1f3a68;padding-top:10px}
+.sub{font-size:19px;font-weight:700;color:#1f3a68;text-align:center;margin:0 0 8px}
+.help{margin:30px 0 10px;background:#1f3a68;color:#fff;border:4px solid #ffcf33;border-radius:20px;padding:18px 16px;font-size:20px;font-weight:700;line-height:1.8}
+.help b{color:#ffcf33}
+.help a{display:block;margin-top:14px;background:#06c755;border:4px solid #fff;border-radius:16px;padding:14px 8px;text-align:center;color:#fff;text-decoration:none;font-size:24px}
 .note{font-size:16px;background:#ffe9a8;border-radius:12px;padding:10px 14px;margin-top:20px}
 </style></head><body>
-<header><h1>ゲームを作る「お願い文」</h1></header>
+<header><h1>ゲームを作る呪文（入力文）</h1></header>
 <main>
 <div class="step"><span class="n">1</span>下のボタンをタップ</div>
 <button id="copy" type="button">📋 ここをタップして コピー</button>
 <p id="msg" role="status" aria-live="polite"></p>
-<div class="step"><span class="n">2</span>Claudeを開く</div>
-<a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a>
+<div class="step" style="margin-top:10px"><span class="n">2</span>Claudeを開く</div>
+<a class="btn" id="open" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a>
 <div class="step"><span class="n">3</span>文字を入れる欄を長押し→「貼り付け」→送信</div>
-<div class="note">うまくコピーできないときは、下の文章の中を1回タップして、全部が青くなったら「コピー」を押してください。</div>
+<div class="sep">✿ ✿ ✿</div>
+<p class="sub">▼ ① がうまくいかなかったときだけ ▼</p>
+<div class="note">うまくコピーできないときは、下の文章の中を1回タップして、全部が青くなったら「コピー」を押してください。それから、上の②→③と進んでください。</div>
 <p></p>
 <textarea id="t" readonly>スマホでも遊べる「かって まけて じゃんけん」ゲームを作ってください。
 ・画面の上に、コンピュータの手（✊ ✌️ ✋）を大きく出してください
@@ -34,6 +42,7 @@ textarea{width:100%;box-sizing:border-box;height:300px;font-size:18px;line-heigh
 ・指示どおりにできたら「せいかい！」と音を鳴らしてほめ、まちがえたら「おしい！」と励ましてください
 ・10問でおしまい。最後に点数と、ほめ言葉を出してください
 ・高齢の方も見やすいように、文字はとても大きく、やさしいひらがな中心でお願いします</textarea>
+<div class="help">やり方が分からないときや、うまく行かないときは、<b>ためらわずに緑（みどり）までLINEで連絡</b>してください。<br>また、うまく行ったときもご連絡をもらえれば、このゲームを<b>もっと楽しく改善する方法</b>をお伝えします！<a href="https://lin.ee/Pb2vqzI" target="_blank" rel="noopener">LINEで緑に連絡する</a></div>
 </main>
 <script>
 var t=document.getElementById('t'),b=document.getElementById('copy'),m=document.getElementById('msg');
@@ -47,6 +56,14 @@ b.onclick=function(){
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(t.value).then(ok,ng);
   }else{ng();}
+};
+var o=document.getElementById('open');
+o.onclick=function(e){
+  if(/Android/i.test(navigator.userAgent)){
+    e.preventDefault();
+    var fb=encodeURIComponent('https://claude.ai/new');
+    location.href='intent://claude.ai/new#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url='+fb+';end';
+  }
 };
 t.onclick=function(){t.select();t.setSelectionRange(0,99999);};
 </script></body></html>
