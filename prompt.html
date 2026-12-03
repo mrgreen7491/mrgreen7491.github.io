@@ -49,9 +49,17 @@ var t=document.getElementById('t'),b=document.getElementById('copy'),m=document.
 function ok(){b.classList.add('done');b.textContent='✅ コピーできました！';m.style.color='#1f7a3a';m.textContent='次は「2 Claudeを開く」へ';}
 function ng(){t.focus();t.select();t.setSelectionRange(0,99999);m.style.color='#c0392b';m.textContent='下の文章が選ばれました。「コピー」を押してください';}
 b.onclick=function(){
-  t.focus();t.select();t.setSelectionRange(0,99999);
+  var y=window.pageYOffset;
+  var h=document.createElement('textarea');
+  h.value=t.value;h.setAttribute('readonly','');
+  h.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(h);
+  try{h.focus({preventScroll:true});}catch(e){h.focus();}
+  h.select();h.setSelectionRange(0,99999);
   var done=false;
   try{done=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(h);
+  window.scrollTo(0,y);
   if(done){ok();return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(t.value).then(ok,ng);
